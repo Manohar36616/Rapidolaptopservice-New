@@ -9,10 +9,11 @@ import { Link } from "react-router-dom";
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
-  const { userRole } = useAuth();
+  const { hasRole } = useAuth();
 
   useEffect(() => {
     const handleScroll = () => {
+      // ... same logic ...
       if (window.scrollY > 10) {
         setIsScrolled(true);
       } else {
@@ -45,10 +46,11 @@ const Header = () => {
           </div>
 
           <div className="hidden lg:flex items-center space-x-4">
-            {/* Admin Link */}
-            {userRole === 'admin' && (
+            {/* Admin Link (Desktop) */}
+            {hasRole('admin') && (
               <Link to="/admin">
-                <Button variant="outline" className="text-slate-600 border-slate-200 hover:bg-slate-100">
+                <Button variant="outline" className="text-slate-600 border-slate-200 hover:bg-slate-100 flex items-center gap-2">
+                  <FileText className="h-4 w-4" />
                   Admin Portal
                 </Button>
               </Link>
@@ -75,6 +77,15 @@ const Header = () => {
           </div>
 
           <div className="lg:hidden flex items-center gap-2">
+            {/* Admin Link (Mobile) */}
+            {hasRole('admin') && (
+              <Link to="/admin">
+                <Button variant="ghost" size="sm" className="text-slate-600">
+                  <FileText className="h-4 w-4" />
+                </Button>
+              </Link>
+            )}
+
             <Button
               onClick={handleCall}
               variant="ghost"
