@@ -1,0 +1,20 @@
+
+User-agent: *
+Allow: /
+
+# Priority pages for search engines
+Allow: /services
+Allow: /category/screen-replacement
+Allow: /category/battery-issues
+Allow: /category/keyboard-problems
+Allow: /category/motherboard-repair
+Allow: /category/software-issues
+Allow: /category/power-issues
+Allow: /category/virus-removal
+
+# Google Ads Optimization
+Allow: /ads.txt
+
+# Sitemap
+Sitemap: https://hyderabadurbancompany.com/sitemap.xml
+
