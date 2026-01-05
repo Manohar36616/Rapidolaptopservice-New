@@ -132,7 +132,7 @@ export default function AdminMarketingPage() {
                                 className="w-full justify-between"
                                 onClick={() => filterAudience('vip')}
                             >
-                                VIP Clients (>10k) <Badge variant="secondary">{customers.filter(c => c.totalSpent > 10000).length}</Badge>
+                                VIP Clients (&gt;10k) <Badge variant="secondary">{customers.filter(c => c.totalSpent > 10000).length}</Badge>
                             </Button>
                             <Button
                                 variant={audienceType === 'dormant' ? 'default' : 'outline'}
