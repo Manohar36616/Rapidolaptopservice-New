@@ -1,5 +1,6 @@
 
 import { useEffect, Suspense } from "react";
+import { Link } from "react-router-dom";
 import { useCart } from "@/context/CartContext";
 import { laptopServices } from "@/data/services";
 import EnhancedBookingFlow from "@/components/EnhancedBookingFlow";
@@ -19,14 +20,14 @@ const BookingPage = () => {
 
   return (
     <div className="min-h-screen pt-24 pb-12">
-      <SEO 
+      <SEO
         title="Book Laptop Repair Service - Enhanced Booking Experience"
         description="Complete your laptop repair booking with our enhanced flow. Select professionals, choose time slots, and enjoy seamless service."
         keywords="book laptop repair, professional technicians, time slot booking, Hyderabad"
       />
-      
+
       <div className="container mx-auto px-4">
-        <Breadcrumb 
+        <Breadcrumb
           items={[
             { label: 'Home', href: '/' },
             { label: 'Services', href: '/services' },
@@ -34,7 +35,7 @@ const BookingPage = () => {
           ]}
           className="mb-6"
         />
-        
+
         <div className="text-center mb-8">
           <h1 className="text-3xl md:text-4xl font-bold mb-4">Complete Your Booking</h1>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
@@ -54,13 +55,23 @@ const BookingPage = () => {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {/* Main Booking Flow */}
             <div className="lg:col-span-2">
-              <EnhancedBookingFlow />
+              <div className="bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden">
+                <div className="bg-slate-900 p-6 text-white text-center">
+                  <h2 className="text-xl font-bold">Standard 4-Step Booking</h2>
+                  <p className="text-slate-400 text-sm">Issue → Brand → Slot → Details</p>
+                </div>
+                <div className="p-0">
+                  <Link to="/" className="block p-12 text-center text-blue-600 font-bold hover:underline">
+                    Click here to open the Booking Wizard on the Home Page
+                  </Link>
+                </div>
+              </div>
             </div>
-            
+
             {/* Sidebar with Trust Indicators and Recommendations */}
             <div className="lg:col-span-1 space-y-6">
               <TrustIndicators />
-              
+
               <Suspense fallback={
                 <div className="space-y-4">
                   {Array.from({ length: 3 }).map((_, i) => (
@@ -68,7 +79,7 @@ const BookingPage = () => {
                   ))}
                 </div>
               }>
-                <SmartRecommendations 
+                <SmartRecommendations
                   currentServices={items}
                   allServices={laptopServices}
                 />

@@ -4,14 +4,16 @@ import { Link } from "react-router-dom";
 interface LogoProps {
   className?: string;
   variant?: "default" | "white";
+  disableLink?: boolean;
+  to?: string;
 }
 
-const Logo = ({ className, variant = "default" }: LogoProps) => {
+const Logo = ({ className, variant = "default", disableLink = false, to = "/" }: LogoProps) => {
   const textColor = variant === "white" ? "text-white" : "text-slate-800";
   const subtextColor = variant === "white" ? "text-slate-200" : "text-slate-600";
-  
-  return (
-    <Link to="/" className={`flex items-center gap-2.5 ${className || ""}`}>
+
+  const content = (
+    <>
       {/* Logo Icon - Yellow box with RL */}
       <div className="flex flex-col items-center justify-center bg-gradient-to-br from-amber-400 to-amber-500 rounded-lg px-2.5 py-1.5 shadow-md">
         <span className="text-amber-900 font-extrabold text-base leading-none tracking-tight">RL</span>
@@ -25,6 +27,20 @@ const Logo = ({ className, variant = "default" }: LogoProps) => {
         </div>
         <span className={`text-sm md:text-base font-semibold ${subtextColor} -mt-0.5 tracking-wide`}>Service</span>
       </div>
+    </>
+  );
+
+  if (disableLink) {
+    return (
+      <div className={`flex items-center gap-2.5 cursor-default ${className || ""}`}>
+        {content}
+      </div>
+    );
+  }
+
+  return (
+    <Link to={to} className={`flex items-center gap-2.5 ${className || ""}`}>
+      {content}
     </Link>
   );
 };

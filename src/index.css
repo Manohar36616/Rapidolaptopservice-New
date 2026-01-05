@@ -94,6 +94,55 @@
     --rapido-light: 38 92% 65%;
   }
 
+  .partner-midnight {
+    --background: 215 25% 4%;
+    /* Slate 950 approx */
+    --foreground: 210 40% 98%;
+    --card: 215 25% 7%;
+    /* Slate 900 approx */
+    --card-foreground: 210 40% 98%;
+    --popover: 215 25% 7%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 38 92% 50%;
+    /* Amber 500 */
+    --primary-foreground: 38 92% 10%;
+    --secondary: 215 25% 12%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 215 25% 12%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 38 92% 50%;
+    --accent-foreground: 38 92% 10%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 215 25% 15%;
+    --input: 215 25% 15%;
+    --ring: 38 92% 50%;
+  }
+
+  .partner-titanium {
+    --background: 222 47% 6%;
+    /* Deep Corporate Blue-Gray */
+    --foreground: 210 40% 98%;
+    --card: 222 47% 8%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 47% 8%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217 91% 60%;
+    /* Electric Blue */
+    --primary-foreground: 210 40% 98%;
+    --secondary: 222 47% 12%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 222 47% 12%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 217 91% 60%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 217 91% 60%;
+  }
+
   * {
     font-family: 'Inter', system-ui, sans-serif;
   }
@@ -108,20 +157,20 @@
     @apply bg-background text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
   }
-  
+
   /* Improved typography for mobile */
   h1 {
     @apply text-2xl sm:text-3xl md:text-4xl font-bold;
   }
-  
+
   h2 {
     @apply text-xl sm:text-2xl md:text-3xl font-semibold;
   }
-  
+
   h3 {
     @apply text-lg sm:text-xl font-medium;
   }
-  
+
   p {
     @apply text-sm sm:text-base;
   }
@@ -131,11 +180,11 @@
   .service-card {
     @apply bg-white rounded-lg shadow-sm border border-gray-100 p-4 sm:p-5;
   }
-  
+
   .btn-primary {
     @apply bg-primary text-primary-foreground rounded-md px-4 py-3 sm:py-2 text-base hover:bg-accent transition-colors;
   }
-  
+
   .btn-outline {
     @apply border border-primary text-primary rounded-md px-4 py-3 sm:py-2 text-base hover:bg-primary/10 transition-colors;
   }
@@ -143,12 +192,12 @@
   .rating-star {
     @apply text-primary;
   }
-  
+
   /* Mobile-friendly container */
   .container {
     @apply px-4 sm:px-6;
   }
-  
+
   /* Touch-friendly button */
   .touch-button {
     @apply min-h-[44px] min-w-[44px] flex items-center justify-center;

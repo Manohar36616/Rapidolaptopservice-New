@@ -33,7 +33,7 @@ const GeolocationContext = createContext<GeolocationContextType>({
     permissionStatus: null,
     permissionDenied: false
   },
-  updateGeolocation: async () => {},
+  updateGeolocation: async () => { },
   defaultLocation: DEFAULT_LOCATION,
   hasLoadedLocation: false
 });
@@ -49,7 +49,7 @@ export const GeolocationProvider: React.FC<{ children: React.ReactNode }> = ({ c
     permissionStatus: geolocation.permissionStatus,
     permissionDenied: geolocation.permissionDenied
   });
-  
+
   // Use a ref to prevent multiple initialization attempts
   const hasInitialized = useRef(false);
 
@@ -62,15 +62,15 @@ export const GeolocationProvider: React.FC<{ children: React.ReactNode }> = ({ c
       permissionStatus: geolocation.permissionStatus,
       permissionDenied: geolocation.permissionDenied
     });
-    
+
     // If we have location data or permission denied, mark as loaded
     if (geolocation.city || geolocation.permissionDenied) {
       setHasLoadedLocation(true);
     }
   }, [
-    geolocation.city, 
-    geolocation.area, 
-    geolocation.isLoading, 
+    geolocation.city,
+    geolocation.area,
+    geolocation.isLoading,
     geolocation.permissionStatus,
     geolocation.permissionDenied
   ]);
@@ -92,21 +92,21 @@ export const GeolocationProvider: React.FC<{ children: React.ReactNode }> = ({ c
       // Prevent multiple initialization attempts
       if (hasInitialized.current) return;
       hasInitialized.current = true;
-      
+
       try {
         const permissionStatus = await checkPermissionStatus();
-        
+
         // If permission is already granted, get location without showing prompts
         if (permissionStatus?.state === 'granted') {
           await getCurrentLocation(false); // Pass false to not show toasts
         }
       } catch (error) {
-        console.error("Failed to initialize geolocation:", error);
-        // Mark as initialized even on error to prevent repeated attempts
+        console.warn("Geolocation initialization timed out or failed, using defaults:", error);
+      } finally {
         setHasLoadedLocation(true);
       }
     };
-    
+
     initializeGeolocation();
   }, [checkPermissionStatus, getCurrentLocation]);
 
@@ -116,8 +116,8 @@ export const GeolocationProvider: React.FC<{ children: React.ReactNode }> = ({ c
   };
 
   return (
-    <GeolocationContext.Provider value={{ 
-      geolocationData, 
+    <GeolocationContext.Provider value={{
+      geolocationData,
       updateGeolocation,
       defaultLocation: DEFAULT_LOCATION,
       hasLoadedLocation

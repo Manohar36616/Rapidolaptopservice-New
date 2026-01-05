@@ -32,9 +32,9 @@ export function useGeolocation(): GeolocationResult {
     hasShownErrorToast: false,
     permissionDenied: false
   });
-  
+
   const toastShownRef = React.useRef<boolean>(false);
-  
+
   useEffect(() => {
     const isDenied = localStorage.getItem('geolocationPromptDenied') === 'true';
     if (isDenied) {
@@ -44,36 +44,36 @@ export function useGeolocation(): GeolocationResult {
       }));
     }
   }, []);
-  
+
   const checkPermissionStatus = useCallback(async (): Promise<PermissionStatus | null> => {
     if (navigator.permissions && navigator.permissions.query) {
       try {
         const permissionStatus = await navigator.permissions.query({ name: 'geolocation' as PermissionName });
-        
+
         permissionStatus.addEventListener('change', () => {
           setGeolocation(prev => ({
             ...prev,
             permissionStatus,
             permissionDenied: permissionStatus.state === 'denied'
           }));
-          
+
           if (permissionStatus.state === 'denied') {
             localStorage.setItem('geolocationPromptDenied', 'true');
           } else if (permissionStatus.state === 'granted') {
             localStorage.removeItem('geolocationPromptDenied');
           }
         });
-        
+
         setGeolocation(prev => ({
           ...prev,
           permissionStatus,
           permissionDenied: permissionStatus.state === 'denied'
         }));
-        
+
         if (permissionStatus.state === 'denied') {
           localStorage.setItem('geolocationPromptDenied', 'true');
         }
-        
+
         return permissionStatus;
       } catch (error) {
         console.error('Error checking permission status:', error);
@@ -83,27 +83,31 @@ export function useGeolocation(): GeolocationResult {
     return null;
   }, []);
 
-  const getLocationFromCoordinates = async (latitude: number, longitude: number): Promise<{city: string, area: string}> => {
+  const getLocationFromCoordinates = async (latitude: number, longitude: number): Promise<{ city: string, area: string }> => {
     try {
       const response = await fetch(
         `https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}&zoom=14`
       );
       const data = await response.json();
-      
-      const city = data.address?.city || 
-                  data.address?.town || 
-                  data.address?.village || 
-                  'Unknown location';
-      
-      const area = data.address?.suburb || 
-                  data.address?.neighbourhood || 
-                  data.address?.road ||
-                  data.address?.hamlet ||
-                  '';
-      
+
+      const city = data.address?.city ||
+        data.address?.town ||
+        data.address?.village ||
+        'Unknown location';
+
+      const area = data.address?.suburb ||
+        data.address?.neighbourhood ||
+        data.address?.road ||
+        data.address?.hamlet ||
+        '';
+
       return { city, area };
     } catch (error) {
-      console.error('Error fetching location details:', error);
+      // Nominatim might block requests from localhost or without specific headers (CORS)
+      // This is expected in dev environments, so we fail silently to default location.
+      if (process.env.NODE_ENV === 'development') {
+        console.warn('Nominatim reverse geocoding failed (likely CORS/Rate Limit). Using fallback.');
+      }
       return { city: 'Unknown location', area: '' };
     }
   };
@@ -115,14 +119,14 @@ export function useGeolocation(): GeolocationResult {
         error: "Geolocation is not supported by your browser",
         isLoading: false
       }));
-      
+
       if (showToast && !toastShownRef.current) {
         toast({
           title: "Location Error",
           description: "Geolocation is not supported by your browser",
           variant: "destructive"
         });
-        
+
         toastShownRef.current = true;
       }
       return;
@@ -143,24 +147,19 @@ export function useGeolocation(): GeolocationResult {
           },
           {
             enableHighAccuracy: true,
-            timeout: 15000,
-            maximumAge: 0
+            timeout: 30000,
+            maximumAge: 5 * 60 * 1000 // Accept a cached position up to 5 mins old
           }
         );
-        
-        setTimeout(() => {
-          navigator.geolocation.clearWatch(geoWatchId);
-          reject(new Error("Location request timed out. Please try again."));
-        }, 16000);
       });
 
       const { latitude, longitude } = position.coords;
       const { city, area } = await getLocationFromCoordinates(latitude, longitude);
-      
+
       const permissionStatus = await checkPermissionStatus();
-      
+
       localStorage.removeItem('geolocationPromptDenied');
-      
+
       setGeolocation({
         latitude,
         longitude,
@@ -187,7 +186,7 @@ export function useGeolocation(): GeolocationResult {
       console.error('Error getting location:', error);
       let errorMessage = "Failed to get your location";
       let isDenied = false;
-      
+
       if (error instanceof GeolocationPositionError) {
         switch (error.code) {
           case error.PERMISSION_DENIED:
@@ -205,7 +204,7 @@ export function useGeolocation(): GeolocationResult {
       } else {
         errorMessage = error instanceof Error ? error.message : "Failed to get your location";
       }
-      
+
       setGeolocation(prev => ({
         ...prev,
         error: errorMessage,
@@ -213,7 +212,7 @@ export function useGeolocation(): GeolocationResult {
         hasShownErrorToast: true,
         permissionDenied: isDenied
       }));
-      
+
       if (showToast && !toastShownRef.current) {
         toast({
           title: "Location Error",

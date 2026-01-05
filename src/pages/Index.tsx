@@ -136,12 +136,15 @@ const Index = () => {
               <div className="absolute -top-4 -left-4 w-24 h-24 bg-amber-500/20 rounded-full blur-2xl"></div>
               <div className="absolute -bottom-4 -right-4 w-32 h-32 bg-blue-500/20 rounded-full blur-2xl"></div>
 
-              <LazyImage
+              <img
                 src={heroImage}
                 alt="Professional technician repairing laptop at customer's home in Hyderabad"
                 className="rounded-2xl shadow-2xl max-w-full h-auto w-full max-w-lg border border-white/10"
                 width={1280}
                 height={720}
+                fetchpriority="high"
+                loading="eager"
+                decoding="async"
               />
 
               {/* Floating Badge */}

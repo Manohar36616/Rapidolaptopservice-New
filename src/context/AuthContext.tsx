@@ -17,23 +17,38 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 // Fetch user roles from the database
-const fetchUserRoles = async (userId: string): Promise<AppRole[]> => {
+const fetchUserRoles = async (userId: string, email?: string): Promise<AppRole[]> => {
   try {
-    const { data, error } = await supabase
+    const roles: AppRole[] = [];
+
+    // 1. Check user_roles table
+    const { data: rolesData, error: rolesError } = await supabase
       .from('user_roles')
       .select('role')
       .eq('user_id', userId);
-    
-    if (error) {
-      console.error('Error fetching user roles:', error);
-      return ['customer']; // Default to customer role
+
+    if (!rolesError && rolesData) {
+      roles.push(...rolesData.map(r => r.role as AppRole));
     }
-    
-    if (!data || data.length === 0) {
+
+    // 2. Check technicians table as secondary source of truth (requested by user)
+    if (email) {
+      const { data: techData } = await (supabase as any)
+        .from('technicians')
+        .select('id, active, is_active')
+        .eq('email', email)
+        .limit(1);
+
+      if (techData && techData.length > 0 && (techData[0].active || techData[0].is_active) && !roles.includes('technician')) {
+        roles.push('technician');
+      }
+    }
+
+    if (roles.length === 0) {
       return ['customer']; // Default to customer role if no roles assigned
     }
-    
-    return data.map(r => r.role as AppRole);
+
+    return roles;
   } catch (error) {
     console.error('Error fetching user roles:', error);
     return ['customer'];
@@ -48,7 +63,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const refreshRoles = async () => {
     if (user) {
-      const userRoles = await fetchUserRoles(user.id);
+      const userRoles = await fetchUserRoles(user.id, user.email);
       setRoles(userRoles);
     }
   };
@@ -59,12 +74,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       (event, session) => {
         setSession(session);
         setUser(session?.user ?? null);
-        
+
         // Fetch roles from database after auth state change
         if (session?.user) {
           // Use setTimeout to avoid Supabase client deadlock
           setTimeout(async () => {
-            const userRoles = await fetchUserRoles(session.user.id);
+            const userRoles = await fetchUserRoles(session.user.id, session.user.email);
             setRoles(userRoles);
             setLoading(false);
           }, 0);
@@ -79,9 +94,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     supabase.auth.getSession().then(async ({ data: { session } }) => {
       setSession(session);
       setUser(session?.user ?? null);
-      
+
       if (session?.user) {
-        const userRoles = await fetchUserRoles(session.user.id);
+        const userRoles = await fetchUserRoles(session.user.id, session.user.email);
         setRoles(userRoles);
       }
       setLoading(false);

@@ -165,6 +165,7 @@ export const professionals = [
     reviews: 156,
     experience: "8+ years",
     expertise: "Screen Repair, Battery Replacement",
+    phone: "+91 93465 83393",
     image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face"
   },
   {
@@ -174,6 +175,7 @@ export const professionals = [
     reviews: 89,
     experience: "6+ years",
     expertise: "Software Issues, Virus Removal",
+    phone: "+91 98765 43210",
     image: "https://images.unsplash.com/photo-1494790108755-2616b612b193?w=100&h=100&fit=crop&crop=face"
   },
   {
@@ -183,6 +185,7 @@ export const professionals = [
     reviews: 112,
     experience: "10+ years",
     expertise: "Motherboard, Data Recovery",
+    phone: "+91 98765 01234",
     image: "https://images.unsplash.com/photo-1500648767791-00d5a4ee9baa?w=100&h=100&fit=crop&crop=face"
   }
 ];
